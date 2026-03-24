@@ -1,0 +1,15 @@
+{
+  "name": "kev-monitor",
+  "version": "1.0.0",
+  "description": "Cloudflare Worker — CISA KEV catalog monitor with NVD CVSS enrichment",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "tail": "wrangler tail",
+    "kv:create": "wrangler kv namespace create KEV_KV"
+  },
+  "devDependencies": {
+    "wrangler": "^4.77.0"
+  }
+}

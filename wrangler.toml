@@ -1,0 +1,21 @@
+name = "kev-monitor"
+main = "src/index.js"
+compatibility_date = "2024-09-01"
+
+# Runs every 6 hours: 00:00, 06:00, 12:00, 18:00 UTC
+[triggers]
+crons = ["0 */6 * * *"]
+
+# KV namespace for persisting seen CVE IDs
+# Create with: wrangler kv namespace create KEV_KV
+# Then replace the id below with the output ID
+[[kv_namespaces]]
+binding = "KEV_KV"
+id = "61d0efbbea9b4cc0b52eaacc207e8b5a"
+
+# Secrets — set with `wrangler secret put <NAME>`
+# Do NOT put these in wrangler.toml or commit them to source control.
+#
+#   wrangler secret put TELEGRAM_TOKEN
+#   wrangler secret put TELEGRAM_CHAT_ID
+#   wrangler secret put NVD_API_KEY

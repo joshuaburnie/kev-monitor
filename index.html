@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joshua Burnie — Building in Public</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Inter:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #161d2e;
+      --surface: #1e2840;
+      --surface2: #243050;
+      --border: #2d3f5e;
+      --fg: #f4f7fc;
+      --muted: #adbdd4;
+      --muted2: #7a94b0;
+      --orange: #d4903a;
+      --blue: #5b9fd4;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --mono: 'IBM Plex Mono', monospace;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── Nav ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3.5rem;
+    }
+    .nav-logo { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; letter-spacing: 0.01em; }
+    .nav-links { display: flex; gap: 2rem; }
+    .nav-links a { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.15s; }
+    .nav-links a:hover { color: var(--fg); }
+
+    /* ── Hero ── */
+    .hero { padding: 3rem 3.5rem 0; max-width: 920px; }
+
+    .hero-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 1.75rem;
+    }
+    .hero-label::before { content: '—'; color: var(--orange); }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+    h1 em { font-style: italic; color: var(--orange); }
+
+    .hero-desc {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 0;
+    }
+
+    /* ── Stats ── */
+    .stats {
+      display: flex;
+      gap: 0;
+      margin: 3rem 3.5rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stat { padding: 1.25rem 2.5rem 1.25rem 0; margin-right: 2.5rem; border-right: 1px solid var(--border); }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-family: var(--serif); font-size: 2rem; font-style: italic; color: var(--fg); line-height: 1; margin-bottom: 0.2rem; }
+    .stat-label { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted2); }
+
+    /* ── Projects ── */
+    .projects { padding: 3rem 3.5rem; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 2rem;
+    }
+    .section-label .s-sym { color: var(--orange); }
+    .section-line { flex: 1; height: 1px; background: var(--border); }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2rem 2.25rem;
+      margin-bottom: 1rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem;
+      transition: border-color 0.15s, background 0.15s;
+      cursor: pointer;
+    }
+    .project-card:hover { border-color: #2a3f60; background: var(--surface2); }
+    .project-card:hover .p-arrow { opacity: 0.8; }
+
+    .p-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .p-num { font-family: var(--mono); font-size: 0.68rem; color: var(--orange); font-weight: 500; }
+    .p-date { font-family: var(--mono); font-size: 0.68rem; color: var(--muted2); }
+    .p-badge {
+      font-family: var(--mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.15rem 0.5rem;
+      border-radius: 3px;
+      border: 1px solid;
+    }
+    .b-new { color: #5cb87a; border-color: rgba(92,184,122,0.35); background: rgba(92,184,122,0.07); }
+    .b-ai  { color: #9b7fe8; border-color: rgba(155,127,232,0.35); background: rgba(155,127,232,0.07); }
+    .b-sec { color: #e07070; border-color: rgba(224,112,112,0.35); background: rgba(224,112,112,0.07); }
+
+    .p-title { font-family: var(--serif); font-size: 1.45rem; font-weight: 400; line-height: 1.25; margin-bottom: 0.65rem; color: #ffffff; }
+    .p-title em { font-style: italic; color: var(--blue); }
+    .p-desc { font-size: 0.82rem; color: #b8cfe6; line-height: 1.65; margin-bottom: 1rem; max-width: 580px; }
+    .p-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .p-tag { font-family: var(--mono); font-size: 0.62rem; color: var(--muted2); border: 1px solid var(--border); padding: 0.2rem 0.5rem; border-radius: 3px; }
+
+    .p-arrow { font-size: 1rem; color: var(--muted); opacity: 0.3; transition: opacity 0.15s; align-self: center; }
+
+    /* ── About ── */
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      padding: 2.5rem 3.5rem 4rem;
+      border-top: 1px solid var(--border);
+    }
+    .about h3 { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted2); margin-bottom: 1rem; }
+    .about p { font-size: 0.85rem; color: var(--muted); line-height: 1.75; }
+    .find-links { display: flex; flex-direction: column; }
+    .find-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s;
+    }
+    .find-link:hover { color: var(--fg); }
+    .find-link .sym { font-family: var(--mono); font-size: 0.75rem; color: var(--orange); }
+    .find-link .arr { margin-left: auto; opacity: 0.35; font-size: 0.85rem; }
+
+    /* ── Footer ── */
+    footer {
+      padding: 1.1rem 3.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--muted2);
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 680px) {
+      nav, .hero, .projects, .about, footer { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .stats { margin-left: 1.25rem; margin-right: 1.25rem; }
+      .about { grid-template-columns: 1fr; gap: 2rem; }
+      .project-card { grid-template-columns: 1fr; }
+      .p-arrow { display: none; }
+      h1 { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Joshua Burnie.</div>
+  <div class="nav-links">
+    <a href="https://github.com/joshuaburnie" target="_blank" rel="noopener">GitHub</a>
+    <a href="/cdn-cgi/l/email-protection#5933362a312c383b2c2b37303c193e34383035773a3634">Contact</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">Cybersecurity · Building in Public</div>
+  <h1>Projects I've <em>shipped</em><br>and written up</h1>
+  <p class="hero-desc">I work in cybersecurity and build side projects to explore things that interest me. Each project here comes with the full write-up: what I built, how it works, what I'd do differently, and how to replicate it.</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-num">4</div><div class="stat-label">Projects live</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Open source</div></div>
+  <div class="stat"><div class="stat-num">2026</div><div class="stat-label">Active</div></div>
+</div>
+
+<div class="projects">
+  <div class="section-label"><span class="s-sym">§</span> Project Build Logs <div class="section-line"></div></div>
+
+  <a href="https://joshuaburnie.com/kev-monitor.html" class="project-card">
+    <div>
+      <div class="p-meta"><span class="p-num">04</span><span class="p-date">March 2026</span><span class="p-badge b-sec">Security</span></div>
+      <div class="p-title">Monitoring CISA's exploit catalog for <em>same-day critical alerts</em></div>
+      <p class="p-desc">A Cloudflare Worker that watches the CISA Known Exploited Vulnerabilities catalog for new additions, cross-references each match against NVD for a CVSS score, and fires an immediate Telegram alert when a vendor on your watchlist hits KEV + CRITICAL simultaneously.</p>
+      <div class="p-tags"><span class="p-tag">Cloudflare Workers</span><span class="p-tag">CISA KEV</span><span class="p-tag">NVD API</span><span class="p-tag">Telegram</span><span class="p-tag">Workers KV</span></div>
+    </div>
+    <div class="p-arrow">↗</div>
+  </a>
+
+  <a href="https://joshuaburnie.com/cve-watcher.html" class="project-card">
+    <div>
+      <div class="p-meta"><span class="p-num">03</span><span class="p-date">March 2026</span><span class="p-badge b-sec">Security</span></div>
+      <div class="p-title">Building a CVE Watcher that alerts <em>before your vendor does</em></div>
+      <p class="p-desc">A Cloudflare Worker that polls the NVD API daily for new HIGH and CRITICAL CVEs across 20 watched security products — firewalls, VPNs, IAM, SIEMs, container runtimes — and fires structured alerts to Telegram and Slack the moment they drop.</p>
+      <div class="p-tags"><span class="p-tag">Cloudflare Workers</span><span class="p-tag">NVD API</span><span class="p-tag">TypeScript</span><span class="p-tag">Telegram</span><span class="p-tag">Slack</span></div>
+    </div>
+    <div class="p-arrow">↗</div>
+  </a>
+
+  <a href="https://joshuaburnie.com/git-action-checklist-framework.html" class="project-card">
+    <div>
+      <div class="p-meta"><span class="p-num">02</span><span class="p-date">March 2026</span><span class="p-badge b-new">New</span></div>
+      <div class="p-title">Automating PR approvals with <em>Slack buttons</em> and GitHub Actions</div>
+      <p class="p-desc">A framework that turns any YAML checklist into a Slack approval flow. One click approves a PR, posts a comment, and fires a GitHub Actions workflow — backed by an AWS Lambda handler with HMAC signature verification.</p>
+      <div class="p-tags"><span class="p-tag">GitHub Actions</span><span class="p-tag">AWS Lambda</span><span class="p-tag">Slack API</span><span class="p-tag">Python</span><span class="p-tag">API Gateway</span></div>
+    </div>
+    <div class="p-arrow">↗</div>
+  </a>
+
+  <a href="https://joshuaburnie.com/openclaw-moltworker-cloudflare-edgar.html" class="project-card">
+    <div>
+      <div class="p-meta"><span class="p-num">01</span><span class="p-date">March 2026</span><span class="p-badge b-ai">AI Agent</span></div>
+      <div class="p-title">Building an AI agent that watches <em>SEC filings</em> in real time</div>
+      <p class="p-desc">How I connected OpenClaw + Cloudflare Moltworker to monitor EDGAR and deliver filing alerts to my phone via Telegram — without writing a single line of monitoring code.</p>
+      <div class="p-tags"><span class="p-tag">OpenClaw</span><span class="p-tag">Cloudflare</span><span class="p-tag">Claude AI</span><span class="p-tag">Telegram</span><span class="p-tag">SEC EDGAR</span></div>
+    </div>
+    <div class="p-arrow">↗</div>
+  </a>
+
+</div>
+
+<div class="about">
+  <div>
+    <h3>About me</h3>
+    <p>I work in cybersecurity and build side projects in my spare time. These are practical tools I actually use — documented thoroughly enough that you could build them too.<br><br>Everything here is open source and comes with a full step-by-step write-up, architecture diagrams, and cost breakdowns.</p>
+  </div>
+  <div>
+    <h3>Find me</h3>
+    <div class="find-links">
+      <a href="https://github.com/joshuaburnie" target="_blank" rel="noopener" class="find-link">
+        <span class="sym">⌥</span><span>github.com/joshuaburnie</span><span class="arr">↗</span>
+      </a>
+      <a href="/cdn-cgi/l/email-protection#6802071b001d090a1d1a06010d280f05090104460b0705" class="find-link">
+        <span class="sym">✉</span><span><span class="__cf_email__" data-cfemail="aac0c5d9c2dfcbc8dfd8c4c3cfeacdc7cbc3c684c9c5c7">[email&#160;protected]</s
